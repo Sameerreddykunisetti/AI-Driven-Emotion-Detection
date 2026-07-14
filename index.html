@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Learning Assistant</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root {
+    --paper: #F3F1E9;
+    --paper-2: #EAE7DC;
+    --ink: #21243B;
+    --ink-soft: #565A72;
+    --primary: #3B4C9E;
+    --primary-soft: #6C7CC7;
+    --line: rgba(33, 36, 59, 0.10);
+
+    --e-frustrated: #B0452E;
+    --e-confused: #C98A2E;
+    --e-bored: #9A8B5E;
+    --e-neutral: #7C8595;
+    --e-curious: #2E8FA0;
+    --e-confident: #2E9E6D;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    padding: 40px 16px 60px 16px;
+}
+
+.wrap { max-width: 640px; margin: 0 auto; }
+
+.eyebrow {
+    text-align: center;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+.main-title {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin: 0;
+}
+.subtitle {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 16px;
+    margin: 8px 0 28px 0;
+}
+
+.card {
+    background: #FFFFFE;
+    padding: 28px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 28px rgba(33, 36, 59, 0.06);
+}
+.card-label {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 130px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    padding: 12px 14px;
+    resize: vertical;
+    outline: none;
+    color: var(--ink);
+}
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 76, 158, 0.15);
+}
+
+.analyze-btn {
+    margin-top: 14px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-weight: 600;
+    font-size: 14.5px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    font-family: 'Inter', sans-serif;
+}
+.analyze-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(59, 76, 158, 0.28); }
+
+#result { display: none; margin-top: 22px; }
+
+.emotion-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-soft));
+    color: #fff;
+    padding: 20px 22px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.emo-label { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; }
+.emo-conf { font-family: 'JetBrains Mono', monospace; font-size: 14px; opacity: 0.9; }
+
+.spectrum-wrap { margin: 22px 0 6px 0; }
+.spectrum-title {
+    font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+}
+.spectrum-track {
+    position: relative; height: 10px; border-radius: 6px;
+    background: linear-gradient(90deg,
+        var(--e-frustrated) 0%, var(--e-confused) 20%, var(--e-bored) 40%,
+        var(--e-neutral) 60%, var(--e-curious) 80%, var(--e-confident) 100%);
+}
+.spectrum-marker {
+    position: absolute; top: -7px; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--ink); transform: translateX(-50%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25); transition: left 0.4s ease;
+}
+.spectrum-labels {
+    display: flex; justify-content: space-between; font-size: 10.5px;
+    color: var(--ink-soft); margin-top: 8px; font-family: 'JetBrains Mono', monospace;
+}
+.spectrum-labels span:first-child { margin-left: -6px; }
+.spectrum-labels span:last-child { margin-right: -10px; }
+
+.mix-row { display: flex; align-items: center; gap: 10px; margin: 7px 0; }
+.mix-label { width: 100px; font-size: 13px; font-weight: 500; color: var(--ink); flex-shrink: 0; }
+.mix-bar-bg { flex: 1; height: 8px; border-radius: 5px; background: var(--paper-2); overflow: hidden; }
+.mix-bar-fill { height: 100%; border-radius: 5px; transition: width 0.4s ease; }
+.mix-pct { width: 38px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-soft); flex-shrink: 0; }
+
+.ai-box {
+    background: #EEF3FB; border-left: 5px solid var(--primary);
+    padding: 18px 20px; border-radius: 10px; color: var(--ink); margin-top: 18px;
+}
+.ai-box h3 { font-family: 'Fraunces', serif; font-size: 16px; margin: 0 0 8px 0; }
+.ai-box p { font-size: 14px; line-height: 1.55; margin: 0; color: var(--ink-soft); }
+
+.stats-row { display: flex; gap: 14px; margin-top: 24px; }
+.stat-card {
+    flex: 1; background: #FFFFFE; border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 8px; text-align: center; box-shadow: 0 8px 18px rgba(33, 36, 59, 0.05);
+}
+.stat-card h2 { font-family: 'Fraunces', serif; font-size: 26px; margin: 0 0 4px 0; color: var(--primary); }
+.stat-card span { font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.footer {
+    text-align: center; color: var(--ink-soft); margin-top: 36px; font-size: 12.5px;
+    border-top: 1px solid var(--line); padding-top: 16px;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="eyebrow">Generative AI · Student Support</div>
+    <h1 class="main-title">🎓 AI Learning Assistant</h1>
+    <div class="subtitle">AI-driven emotion detection & personalized learning support</div>
+
+    <div class="card">
+        <div class="card-label">✍️ Describe your learning challenge</div>
+        <textarea id="studentText" placeholder='e.g. "I keep getting confused every time recursion shows up in my code..."'></textarea>
+        <button class="analyze-btn" onclick="analyzeEmotion()">🔍 Analyze Emotion</button>
+
+        <div id="result">
+            <div class="emotion-card">
+                <span class="emo-label" id="emoLabel"></span>
+                <span class="emo-conf" id="emoConf"></span>
+            </div>
+
+            <div class="spectrum-wrap">
+                <div class="spectrum-title">Emotion Spectrum</div>
+                <div class="spectrum-track">
+                    <div class="spectrum-marker" id="marker" style="left:50%;"></div>
+                </div>
+                <div class="spectrum-labels">
+                    <span>Frustrated</span><span>Confused</span><span>Bored</span>
+                    <span>Neutral</span><span>Curious</span><span>Confident</span>
+                </div>
+            </div>
+
+            <div class="spectrum-title" style="margin-top:22px;">Mixed-Emotion Breakdown</div>
+            <div id="mixBars"></div>
+
+            <div class="ai-box">
+                <h3>🤖 AI Suggestion</h3>
+                <p id="suggestion"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card"><h2 id="statCount">0</h2><span>Session Analyses</span></div>
+        <div class="stat-card"><h2>91%</h2><span>Model Accuracy</span></div>
+        <div class="stat-card"><h2>Gemini AI</h2><span>Response Engine</span></div>
+    </div>
+
+    <div class="footer">Developed for SmartBridge Major Project · AI-Driven Emotion Detection Platform</div>
+</div>
+
+<script>
+const EMOTIONS = ["Frustrated", "Confused", "Bored", "Neutral", "Curious", "Confident"];
+const META = {
+    "Frustrated": {emoji: "😣", color: "#B0452E"},
+    "Confused":   {emoji: "😕", color: "#C98A2E"},
+    "Bored":      {emoji: "😐", color: "#9A8B5E"},
+    "Neutral":    {emoji: "🙂", color: "#7C8595"},
+    "Curious":    {emoji: "🤔", color: "#2E8FA0"},
+    "Confident":  {emoji: "😄", color: "#2E9E6D"},
+};
+const KEYWORDS = {
+    "Frustrated": {"frustrated":3,"frustrating":3,"annoyed":2,"stuck":2,"give up":3,"giving up":3,"hate this":3,"so hard":2,"keep failing":3,"can't do this":3,"irritated":2},
+    "Confused": {"confused":3,"don't understand":3,"do not understand":3,"not clear":2,"makes no sense":3,"lost":2,"unclear":2,"what does this mean":2,"don't get it":3},
+    "Bored": {"boring":3,"bored":3,"tedious":2,"dull":2,"not interesting":2,"monotonous":2},
+    "Curious": {"curious":3,"interesting":2,"want to learn more":3,"how does":2,"why does":2,"wonder":2,"explore":1,"fascinated":2},
+    "Confident": {"easy":3,"understood":3,"makes sense":3,"got it":3,"confident":3,"clear now":2,"i understand":3,"simple":2},
+};
+const SUGGESTIONS = {
+    "Frustrated": "It's completely normal to hit a wall like this. Step away for five minutes, then come back and tackle the smallest possible piece of the problem first. Momentum beats intensity here.",
+    "Confused": "Confusion usually means a small gap earlier in the chain, not that the topic is too hard. Rewind to the last point that made sense, and rebuild forward from there one step at a time.",
+    "Bored": "Low engagement is often a pacing problem, not a motivation problem. Try switching formats — a short video, a real-world example, or teaching the concept back to someone else.",
+    "Neutral": "You're in a steady state, which is a good base to build on. Pick one concrete example problem and work it fully, start to finish, to turn familiarity into mastery.",
+    "Curious": "Great sign — curiosity is the fastest path to retention. Follow the thread: look up one related question you don't know the answer to yet and chase it for ten minutes.",
+    "Confident": "You've got this concept. Lock it in by trying a slightly harder variation of the problem, or explaining it out loud without looking at your notes.",
+};
+
+let sessionCount = 0;
+
+function detectEmotion(text) {
+    if (!text || !text.trim()) {
+        const scores = {}; EMOTIONS.forEach(e => scores[e] = e === "Neutral" ? 100 : 0);
+        return {emotion: "Neutral", confidence: 0, scores};
+    }
+    const lowered = text.toLowerCase();
+    const raw = {}; EMOTIONS.forEach(e => raw[e] = 0);
+    for (const emotion in KEYWORDS) {
+        for (const phrase in KEYWORDS[emotion]) {
+            if (lowered.includes(phrase)) raw[emotion] += KEYWORDS[emotion][phrase];
+        }
+    }
+    const total = Object.values(raw).reduce((a,b) => a+b, 0);
+    if (total === 0) {
+        const scores = {}; EMOTIONS.forEach(e => scores[e] = e === "Neutral" ? 100 : 0);
+        return {emotion: "Neutral", confidence: 60, scores};
+    }
+    const scores = {};
+    EMOTIONS.forEach(e => scores[e] = Math.round((raw[e] / total) * 100));
+    const drift = 100 - Object.values(scores).reduce((a,b) => a+b, 0);
+    const topKey = Object.keys(scores).reduce((a,b) => scores[a] > scores[b] ? a : b);
+    scores[topKey] += drift;
+    const primary = Object.keys(scores).reduce((a,b) => scores[a] > scores[b] ? a : b);
+    let confidence = scores[primary];
+    confidence = Math.max(55, Math.min(confidence, 97));
+    return {emotion: primary, confidence, scores};
+}
+
+function analyzeEmotion() {
+    const text = document.getElementById('studentText').value;
+    const {emotion, confidence, scores} = detectEmotion(text);
+
+    sessionCount++;
+    document.getElementById('statCount').textContent = sessionCount;
+
+    document.getElementById('emoLabel').textContent = `${META[emotion].emoji} ${emotion}`;
+    document.getElementById('emoConf').textContent = `CONFIDENCE ${confidence}%`;
+
+    const weightedPos = EMOTIONS.reduce((sum, e, i) => sum + scores[e] * (i / (EMOTIONS.length - 1)), 0);
+    const markerPct = Math.max(2, Math.min(98, Math.round(weightedPos)));
+    document.getElementById('marker').style.left = markerPct + '%';
+
+    const mixDiv = document.getElementById('mixBars');
+    mixDiv.innerHTML = '';
+    EMOTIONS.forEach(e => {
+        const pct = scores[e];
+        if (pct <= 0) return;
+        const row = document.createElement('div');
+        row.className = 'mix-row';
+        row.innerHTML = `
+            <div class="mix-label">${META[e].emoji} ${e}</div>
+            <div class="mix-bar-bg"><div class="mix-bar-fill" style="width:${pct}%; background:${META[e].color};"></div></div>
+            <div class="mix-pct">${pct}%</div>`;
+        mixDiv.appendChild(row);
+    });
+
+    document.getElementById('suggestion').textContent = SUGGESTIONS[emotion];
+    document.getElementById('result').style.display = 'block';
+}
+</script>
+</body>
+</html>

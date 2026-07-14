@@ -1,0 +1,261 @@
+/* ---------------------------------------------------------------
+   AI Learning Assistant — design tokens
+   Palette drawn from the product's own subject: a study journal
+   (paper, ink) plus the emotion spectrum the model detects.
+   --------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+:root {
+    --paper: #F3F1E9;
+    --paper-2: #EAE7DC;
+    --ink: #21243B;
+    --ink-soft: #565A72;
+    --primary: #3B4C9E;
+    --primary-soft: #6C7CC7;
+    --line: rgba(33, 36, 59, 0.10);
+
+    --e-frustrated: #B0452E;
+    --e-confused: #C98A2E;
+    --e-bored: #9A8B5E;
+    --e-neutral: #7C8595;
+    --e-curious: #2E8FA0;
+    --e-confident: #2E9E6D;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+}
+
+/* Background: quiet paper with a faint dot-grid, like graph paper */
+.stApp {
+    background-color: var(--paper);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+/* ---------------- Header ---------------- */
+.eyebrow {
+    text-align: center;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.main-title {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 17px;
+    margin: 6px 0 28px 0;
+}
+
+/* ---------------- Card ---------------- */
+.card {
+    background: #FFFFFE;
+    padding: 30px 32px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 28px rgba(33, 36, 59, 0.06);
+}
+
+.card-label {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+/* Streamlit text area + button polish */
+.stTextArea textarea {
+    border-radius: 12px !important;
+    border: 1.5px solid var(--line) !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+}
+.stTextArea textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(59, 76, 158, 0.15) !important;
+}
+
+.stButton > button {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    border: none !important;
+    padding: 10px 22px !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.stButton > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(59, 76, 158, 0.28);
+}
+
+/* ---------------- Emotion result ---------------- */
+.emotion-card {
+    background: linear-gradient(135deg, var(--primary), var(--primary-soft));
+    color: #ffffff;
+    padding: 22px 24px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.emotion-card .emo-label {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+.emotion-card .emo-conf {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+/* ---------------- Emotion spectrum meter (signature element) ---------------- */
+.spectrum-wrap {
+    margin: 22px 0 10px 0;
+}
+.spectrum-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+}
+.spectrum-track {
+    position: relative;
+    height: 10px;
+    border-radius: 6px;
+    background: linear-gradient(
+        90deg,
+        var(--e-frustrated) 0%,
+        var(--e-confused) 20%,
+        var(--e-bored) 40%,
+        var(--e-neutral) 60%,
+        var(--e-curious) 80%,
+        var(--e-confident) 100%
+    );
+}
+.spectrum-marker {
+    position: absolute;
+    top: -7px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--ink);
+    transform: translateX(-50%);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+.spectrum-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ---------------- Mixed emotion bars ---------------- */
+.mix-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 7px 0;
+}
+.mix-label {
+    width: 96px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    flex-shrink: 0;
+}
+.mix-bar-bg {
+    flex: 1;
+    height: 8px;
+    border-radius: 5px;
+    background: var(--paper-2);
+    overflow: hidden;
+}
+.mix-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+}
+.mix-pct {
+    width: 40px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    flex-shrink: 0;
+}
+
+/* ---------------- AI suggestion box ---------------- */
+.ai-box {
+    background: #EEF3FB;
+    border-left: 5px solid var(--primary);
+    padding: 20px 22px;
+    border-radius: 10px;
+    color: var(--ink);
+    margin-top: 18px;
+}
+.ai-box h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    margin: 0 0 8px 0;
+}
+.ai-box p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+/* ---------------- Stat cards ---------------- */
+.stat-card {
+    background: #FFFFFE;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 10px;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(33, 36, 59, 0.05);
+}
+.stat-card h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    margin: 0 0 4px 0;
+    color: var(--primary);
+}
+.stat-card span {
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+    text-align: center;
+    color: var(--ink-soft);
+    margin-top: 44px;
+    font-size: 13px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+}
