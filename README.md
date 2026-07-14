@@ -322,7 +322,7 @@ This project is licensed under the MIT License.
 
 ## 👨‍💻 Author
 
-**Your Name**
+K.Venkata Sameer Reddy
 
 B.Tech Final Year Student
 
